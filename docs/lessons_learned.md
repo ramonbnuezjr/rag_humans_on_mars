@@ -15,6 +15,16 @@ Started: 2026-11-22. This is a learning record, not a scientific review of Mars 
 | The page failed to load and a search reported “Failed to fetch” while no server was listening on port 8765. | A browser tab depends on a running backend. An operational failure is different from a retrieval-quality failure. | Restarting the server restored the page; the exact food/water question returned five passages. |
 | Error capture requires a reachable server and writable disk. | Diagnostics have failure modes of their own. Confirm whether an event was actually saved. | Local errors show reference IDs and save status. No offline retry queue exists. |
 
+## Food-and-water learning walkthrough — 2026-11-28
+
+The [three-question walkthrough](research/2026-11-28-food-water-rag-learning.md) separates retrieval from answer writing. The owner checked the life-support pages and found the first two evidence sets sufficient. For the exact four-person, 180-day packing question, the assistant identified insufficient support in the retrieved passages. BM25 did not abstain: it only returned ranked text. The app still has no generator or automatic sufficiency judgment, and no new UI ratings were saved as part of this record.
+
+Page 10 ranked first for “Does dehydrated food always make the mission lighter?”, while page 6 supplied the more direct explanation at rank three. A useful evidence set can contain noise, and the top result is not necessarily the strongest support. Three related examples do not establish general accuracy.
+
+Manual PDF review helps define acceptable behavior while learning. Reviewed cases can later support repeatable checks; reading every PDF after every routine answer is not the intended user experience. Diagnose extraction, ranking, generation, missing coverage or ambiguous assumptions before deciding to add documents. More PDFs alone do not fix every failure.
+
+For this exercise, “done” means a traceable explanation, preserved conditions and an honest boundary on unsupported quantities. The manual demonstration is complete; automated answer behavior remains a proposed next milestone requiring provider/data-transfer decisions. Existing retrieval misses remain open. The walkthrough keeps research follow-ups separate from findings.
+
 ## Owner ideas recorded: confidence and human feedback
 
 Status: question-level human feedback is now implemented. Automatic coverage assessment, passage-level ratings, confidence percentages and automatic learning remain proposed. See [implementation and verification](research/2026-11-22-evidence-feedback.md).

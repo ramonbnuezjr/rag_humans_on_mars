@@ -41,6 +41,8 @@ Potential sources include NASA, the European Space Agency (ESA), universities, p
 
 Given a question, retrieve a relevant passage from a local PDF and display its source ID, filename, document version, and PDF page number. Add generated answers only after the retrieved evidence can be inspected.
 
+For a concrete explanation of how RAG works, see the [three-question food-and-water walkthrough](docs/research/2026-11-28-food-water-rag-learning.md). It records owner-reviewed retrieval successes and a question whose retrieved evidence did not support exact quantities. The assistant wrote the sample explanations in conversation; the app did not generate answers or automatically detect insufficient evidence. See also [lessons learned](docs/lessons_learned.md).
+
 ## Run the scaffold
 
 From this repository's root, using Python 3.9 or later:

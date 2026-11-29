@@ -1,12 +1,14 @@
 # Project status
 
-Updated: 2026-11-25 (America/New_York).
+Updated: 2026-11-28 (America/New_York).
 
 ## Stage
 
 Local research UI and evidence retrieval. Nine original PDFs are registered; five are indexed, containing 267 pages and 993 page-bounded passages. Browser and CLI search work for one source or all registered indexes. A minimal chat-style local UI is implemented; generated answers, an insufficient-evidence classifier and voice are not. No embedding/generation provider is configured.
 
 ## Latest completed work
+
+- Documented the [food-and-water learning walkthrough](docs/research/2026-11-28-food-water-rag-learning.md): three default-search questions, source/page support, owner acceptance of the first two evidence sets and the assistant's limited insufficiency assessment for exact four-person/180-day provisions. BM25 retrieved passages; explanations and gap assessment occurred in conversation, not the app. No automatic abstention test passed, no new saved UI ratings or machine-readable evaluation cases were created, and existing retrieval misses remain open. Updated lessons learned and the README learning entry point. Proposed next: formalize reviewed development cases and consider bounded cited answers after provider/data-transfer decisions; no implementation or new source acquisition authorized by this documentation step.
 
 - Adopted [scoped project standards](standards/README.md) after owner agreement: short AGENTS entry point, canonical coding/security/IAM rules, linked primary references and conditional future provider/remote requirements. Preserved existing work in checkpoint `f708e22`; adoption is on `feature/project-standards`. [Decision/migration record](docs/decisions/2026-11-25-project-standards.md) maps every former safeguard and archives the original handoff before template retirement. No app behavior, tooling, dependency, authentication or Python-baseline change is part of adoption. Python support and credential lifecycle details remain separate follow-ups.
 
