@@ -2,7 +2,7 @@
 
 A source-grounded RAG research project exploring how humans could reach Mars, live there, and thrive over time.
 
-**Stage: local research UI and evidence retrieval.** Five sources are extracted and indexed: medical risk (`mars-004`), radiation modeling (`mars-006`), life-support tradeoffs (`mars-007`), the historical DRA 5.0 architecture (`mars-008`), and transit crew operations (`mars-009`). Together they contain 993 passages from 267 pages. Search can rank one source or all registered indexes, using the CLI or the local browser interface. Radiation prose spacing has improved; tables/figures and scientific applicability remain under review. Generated answers and voice are not implemented.
+**Stage: local research UI and evidence retrieval.** Five sources are extracted and indexed: medical risk (`mars-004`), radiation modeling (`mars-006`), life-support tradeoffs (`mars-007`), the historical DRA 5.0 architecture (`mars-008`), and transit crew operations (`mars-009`). Together they contain 993 passages from 267 pages. Search can rank one source or all registered indexes, using the CLI or the local browser interface. Radiation prose spacing has improved; tables/figures and scientific applicability remain under review. Generated answers are not implemented. An optional standalone local Kokoro speech module can speak supplied text; it is not connected to the UI.
 
 ## Open the local research UI
 
@@ -19,6 +19,10 @@ Keep the terminal/server running while using the app. A loaded browser tab alone
 Type a question and press **Search** or **Enter**; **Shift+Enter** adds a line. Example questions are provided. Results show exact retrieved passages, source titles/editions, PDF page references, original-PDF links and expandable complete-page context. Source notes identify mission assumptions, evidence type and review limitations. Search options let you choose one indexed source and explicitly enable experimental ranking; the current page-context search remains the default.
 
 This is an evidence-search interface, not generated chat. Every question is an independent search; earlier questions are not supplied as context. Recent searches exist only in the current tab's memory and disappear on refresh. **New search** clears the visible thread and cancels an in-flight request, retaining the tab's recent-search shortcuts. No-match results do not establish insufficient evidence; read the underlying sources before drawing conclusions.
+
+## Optional local speech
+
+The standalone speech command accepts text you provide, synthesizes it with Kokoro locally, saves a new WAV under the ignored `audio/` directory by default, and plays it with macOS `afplay`. Install the optional dependencies with `.venv/bin/python -m pip install -e '.[speech]'`, then run `.venv/bin/mars-rag-speak --text "Text to read aloud."`. Use `--output audio/my-answer.wav` to choose a path or `--no-play` to save without playback. Existing WAV files are never overwritten. The feature is opt-in and separate from search. First use downloads model/voice assets from Hugging Face and a spaCy English model; see the [local Kokoro implementation note](docs/research/2026-12-04-local-kokoro-speech.md) for exact boundaries and verification. The app has no generated-answer step yet, so it cannot automatically speak a RAG answer.
 
 The server binds only to `127.0.0.1`. It serves a fixed asset allowlist and registered original PDFs with hash/path checks, rather than exposing the project directory. It makes no external model calls and requires no API key, frontend build or new dependency. It is intended for local use on your own computer; remote hosting, authentication and multi-user operation are outside this MVP. See [UI implementation and verification](docs/research/2026-11-21-local-research-ui.md).
 
@@ -110,7 +114,7 @@ Run `.venv/bin/mars-rag evaluate all --eval-set ranking-validation.jsonl` to rep
 
 | Path | Responsibility |
 | --- | --- |
-| `src/mars_rag/` | Inventory, extraction, indexing, search, retrieval checks and loopback UI server; answers are planned |
+| `src/mars_rag/` | Inventory, extraction, indexing, search, retrieval checks, loopback UI server and optional standalone Kokoro speech; answers are planned |
 | `src/mars_rag/web_static/` | Buildless HTML, CSS and JavaScript for the local research interface |
 | `data/raw/` | Original local PDFs, excluded from Git |
 | `data/processed/` | Generated text and chunks, excluded from Git |

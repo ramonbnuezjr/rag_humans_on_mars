@@ -1,12 +1,14 @@
 # Project status
 
-Updated: 2026-11-28 (America/New_York).
+Updated: 2026-12-04 (America/New_York).
 
 ## Stage
 
-Local research UI and evidence retrieval. Nine original PDFs are registered; five are indexed, containing 267 pages and 993 page-bounded passages. Browser and CLI search work for one source or all registered indexes. A minimal chat-style local UI is implemented; generated answers, an insufficient-evidence classifier and voice are not. No embedding/generation provider is configured.
+Local research UI and evidence retrieval. Nine original PDFs are registered; five are indexed, containing 267 pages and 993 page-bounded passages. Browser and CLI search work for one source or all registered indexes. A minimal chat-style local UI is implemented; generated answers and an insufficient-evidence classifier are not. An optional standalone Kokoro speech module/CLI can speak supplied text locally, but it is not wired to the UI or generated RAG answers. No embedding/generation provider is configured.
 
 ## Latest completed work
+
+- Added optional, isolated Kokoro local speech in [speech.py](src/mars_rag/speech.py) with the `speech` dependency extra and `mars-rag-speak` command. It accepts supplied text, writes a new WAV, and plays it through macOS `afplay`; the sample `audio/food-water-answer.wav` was generated, inspected, and played successfully, and audio remains ignored by Git. First use downloads Kokoro model/voice assets from Hugging Face and a spaCy English model from GitHub; speech text and inference stay local. The RAG app has no generated-answer step, so automatic post-answer speech is not yet possible. No generation provider or text-transfer boundary was selected. Details and limitations are in the [implementation note](docs/research/2026-12-04-local-kokoro-speech.md). Local synthesis/playback was exercised; the test suite was not run for this change.
 
 - Documented the [food-and-water learning walkthrough](docs/research/2026-11-28-food-water-rag-learning.md): three default-search questions, source/page support, owner acceptance of the first two evidence sets and the assistant's limited insufficiency assessment for exact four-person/180-day provisions. BM25 retrieved passages; explanations and gap assessment occurred in conversation, not the app. No automatic abstention test passed, no new saved UI ratings or machine-readable evaluation cases were created, and existing retrieval misses remain open. Updated lessons learned and the README learning entry point. Proposed next: formalize reviewed development cases and consider bounded cited answers after provider/data-transfer decisions; no implementation or new source acquisition authorized by this documentation step.
 
@@ -88,7 +90,7 @@ The realistic evaluation intentionally exits 1 while expected evidence targets a
 2. Review source-specific mission assumptions and adjacent pages; validate only the numerical tables needed for selected questions. Improve metadata/reuse records and verify contemporary evidence before current medical or safety claims.
 3. Resolve remaining coverage gaps selectively: detailed interior layout, individual duties and actual Mars daily schedules remain unestablished; puncture repair procedures and governance lack dedicated support. Inspect owned sources before acquiring more.
 4. Use the new review controls on a small set of real questions to define a question-level coverage rubric and research-gap record, starting with crew selection. Include mission assumptions, citations and checks for retrieval misses. Manual feedback storage is implemented; automatic classification and numerical confidence are not. Compare repeated questions and evidence versions, not changing aggregate counts alone.
-5. Choose answer generation/provider and data-transfer boundaries after evidence retrieval is sufficiently reliable. Evaluate citation support, coverage and uncertainty before generated answers or voice; the retrieval-only local UI is already implemented.
+5. Choose answer generation/provider and data-transfer boundaries after evidence retrieval is sufficiently reliable. Evaluate citation support, coverage and uncertainty before generated answers. The standalone speech CLI exists, but automatic speech integration requires an answer-generation step and remains deferred.
 
 ## Earlier records
 
@@ -101,4 +103,4 @@ The realistic evaluation intentionally exits 1 while expected evidence targets a
 
 ## Deferred
 
-Bulk acquisition, automated crawling, hosted databases, agents, fine-tuning, remote deployment, generated answers and voice.
+Bulk acquisition, automated crawling, hosted databases, agents, fine-tuning, remote deployment, generated answers, automatic UI speech integration, voice conversation and automatic evidence assessment.

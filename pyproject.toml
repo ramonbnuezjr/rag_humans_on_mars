@@ -13,9 +13,11 @@ dependencies = []
 [project.optional-dependencies]
 extraction = ["pypdf==6.21.4"]
 extraction_spacing = ["pypdf==6.21.4", "pdfplumber==0.11.8", "pdfminer.six==20251107"]
+speech = ["kokoro==0.9.4"]
 
 [project.scripts]
 mars-rag = "mars_rag.cli:main"
+mars-rag-speak = "mars_rag.speech:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

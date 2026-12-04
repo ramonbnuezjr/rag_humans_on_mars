@@ -25,6 +25,12 @@ Manual PDF review helps define acceptable behavior while learning. Reviewed case
 
 For this exercise, “done” means a traceable explanation, preserved conditions and an honest boundary on unsupported quantities. The manual demonstration is complete; automated answer behavior remains a proposed next milestone requiring provider/data-transfer decisions. Existing retrieval misses remain open. The walkthrough keeps research follow-ups separate from findings.
 
+## Local speech is a separate RAG stage — 2026-12-04
+
+Kokoro can read supplied text locally, save a WAV and play it. That does not mean the RAG app has generated an answer: retrieval returns passages, while answer generation is a separate, not-yet-implemented stage. Until generation exists, text must be supplied directly to the standalone `mars-rag-speak` command or `speak_answer` module. This made the missing connection visible as a pipeline boundary rather than a Kokoro failure.
+
+The optional speech extra keeps Kokoro and its larger machine-learning dependencies out of the default install. On first use, model/voice assets and a spaCy language model are downloaded; subsequent synthesis is local. Keeping the speech module isolated means callers can leave it disabled or omit the optional dependency. Automatic post-answer playback remains a future integration that depends on choosing how answers are generated and whether question/passages may leave the machine. See the [Kokoro implementation note](research/2026-12-04-local-kokoro-speech.md).
+
 ## Owner ideas recorded: confidence and human feedback
 
 Status: question-level human feedback is now implemented. Automatic coverage assessment, passage-level ratings, confidence percentages and automatic learning remain proposed. See [implementation and verification](research/2026-11-22-evidence-feedback.md).

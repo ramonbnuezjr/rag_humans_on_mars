@@ -4,6 +4,8 @@
 
 A minimal local browser UI is implemented in `src/mars_rag/web.py` and `web_static/`. It wraps the existing retrieval API; it does not implement generated answers or evidence sufficiency. `serve` binds only to loopback, serves an explicit asset allowlist and hash-checked registered PDFs, and accepts bounded JSON searches. Browser text is inserted with `textContent`, never treated as HTML. No framework, external assets or provider credentials are required. Search history is tab memory only; each request is independent. See [UI verification](research/2026-11-21-local-research-ui.md).
 
+Optional local speech is isolated in `src/mars_rag/speech.py` and exposed as `mars-rag-speak`. It accepts supplied text, lazily loads Kokoro, writes a new WAV, and optionally plays it through macOS `afplay`. It is disabled unless explicitly invoked, and retrieval does not import it. First use fetches model and voice files from Hugging Face, plus spaCy's English model if missing; inference and text-to-audio processing are local. No answer generation exists, so this module is not called by the web app and does not yet speak RAG results automatically. See the [implementation note](research/2026-12-04-local-kokoro-speech.md).
+
 Local diagnostic logging is implemented: unsuccessful JSON responses and browser-reported errors receive reference IDs, with fixed-field records in ignored `logs/ui-errors.jsonl`. Rotation keeps one backup. No query text, document text or raw exception details are logged. Server downtime can prevent browser reports from being saved; the UI reports save failure. See [diagnostic verification and limits](research/2026-11-22-ui-error-log.md).
 
 Keep collection, extraction, indexing, retrieval, and answer generation separate. This makes it possible to identify whether a bad answer came from an unreadable PDF, missing text, poor retrieval, or unsupported generation.
@@ -14,7 +16,8 @@ Keep collection, extraction, indexing, retrieval, and answer generation separate
 | Extraction | One registered PDF | Page text with source ID and page references | Implemented for five sources; sampled prose reviewed; optional geometric spacing improves radiation text |
 | Indexing | Extracted page text | Page-bounded chunks and local BM25 index | Five separate indexes; combined BM25 over a verified union |
 | Retrieval | Question and index | Ranked passages with source metadata | Local keyword baseline implemented |
-| Answer generation | Question and retrieved passages | Evidence-grounded answer with citations | Planned |
+| Answer generation | Question and retrieved passages | Evidence-grounded answer with citations | Planned; no generated-answer object is available for speech integration |
+| Speech synthesis | Supplied answer text | WAV file and optional local playback | Optional standalone Kokoro CLI/module implemented; not wired to generated answers or the UI |
 | Evaluation | Provisional questions and expected evidence | Top-k evidence checks | Eleven earlier checks plus twelve realistic draft questions; gaps unscored; answer evaluation not implemented |
 | Evidence coverage and research gaps | Question, mission scope, evidence and review | Supported/partial/insufficient assessment and specific evidence needs | Owner requirement recorded; not implemented |
 | Human feedback and confidence | Owner question-level coverage judgments | Persistent reviews with signed retrieval snapshots and latest-rating summary | Manual feedback implemented; no automatic confidence or learning |
